@@ -1,0 +1,16 @@
+{
+  "name": "김해공항대형밴콜센타24",
+  "short_name": "대형밴24",
+  "description": "김해공항 픽업·샌딩 대형택시 24시간 예약",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F4F0E8",
+  "theme_color": "#0E1A2F",
+  "icons": [
+    { "src": "img/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "img/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
