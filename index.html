@@ -25,7 +25,12 @@ body{margin:0}
 html{scroll-behavior:smooth}
 a{color:#7A5A22}a:hover{color:#0E1A2F}
 @media (max-width: 720px){.topnav{display:none !important}}
-</style>
+/* 전화번호 버튼 (깔끔한 글씨·색) */
+a.telnum{font-family:'Noto Sans KR',sans-serif !important;font-weight:600 !important;letter-spacing:.04em;font-variant-numeric:tabular-nums;transition:background .2s,border-color .2s}
+a.telnum svg{color:#B08D4F}
+a.telnum.top{background:#FFFFFF !important;color:#0E1A2F !important;border:1px solid #C9B48A;box-shadow:0 1px 2px rgba(14,26,47,.06)}
+a.telnum.top:hover{border-color:#0E1A2F}
+a.telnum.big{background:#F4F0E8 !important;color:#0E1A2F !important;border:1px solid #C9B48A}</style>
 </head>
 <body>
 <div style="background: #F4F0E8; color: #0E1A2F; font-family: 'Noto Sans KR', sans-serif">
@@ -42,7 +47,7 @@ a{color:#7A5A22}a:hover{color:#0E1A2F}
         <a href="#how" style="text-decoration: none; color: #3A4558">예약 방법</a>
         <a href="#faq" style="text-decoration: none; color: #3A4558">자주 묻는 질문</a>
       </nav>
-      <a href="tel:010-2029-8289" style="display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 999px; background: #0E1A2F; color: #F4F0E8; font-weight: 700; font-size: 17px; text-decoration: none">
+      <a class="telnum top" href="tel:010-2029-8289" style="display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 999px; background: #0E1A2F; color: #F4F0E8; font-weight: 700; font-size: 17px; text-decoration: none">
         <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
         010-2029-8289
       </a>
@@ -259,7 +264,7 @@ a{color:#7A5A22}a:hover{color:#0E1A2F}
         <p style="margin: 0; font-size: 18px">24시간 전화 · 문자 · 카카오톡 상담</p>
       </div>
       <div style="display: flex; flex-wrap: wrap; gap: 14px">
-      <a href="tel:010-2029-8289" style="display: flex; align-items: center; gap: 12px; min-height: 68px; padding: 0 36px; border-radius: 999px; background: #F4F0E8; color: #0E1A2F; font-weight: 700; font-size: 28px; text-decoration: none">
+      <a class="telnum big" href="tel:010-2029-8289" style="display: flex; align-items: center; gap: 12px; min-height: 68px; padding: 0 36px; border-radius: 999px; background: #F4F0E8; color: #0E1A2F; font-weight: 700; font-size: 28px; text-decoration: none">
         <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
         010-2029-8289
       </a>
