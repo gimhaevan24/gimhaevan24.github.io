@@ -14,6 +14,9 @@
   .btn { display: block; width: 100%; border: 0; border-radius: 12px; padding: 16px;
          font-size: 18px; font-weight: 600; cursor: pointer; }
   .add { background: #fff; color: #2b6cb0; border: 2px dashed #2b6cb0; }
+  .addrow { display: flex; gap: 10px; }
+  .addrow .btn { flex: 1; padding: 16px 8px; }
+  .tip { color: #5a6577; font-size: 14px; line-height: 1.5; margin: 8px 2px 0; }
   .merge { background: #2b6cb0; color: #fff; margin-top: 14px; }
   .merge:disabled { background: #a0aec0; }
   .share { background: #fee500; color: #3c1e1e; margin-top: 10px; }
@@ -43,8 +46,13 @@
   <h1>PDF 합치기</h1>
   <p class="sub">PDF나 사진 여러 개를 하나의 PDF로 합쳐요.<br>파일은 이 핸드폰 안에서만 합쳐지고, 인터넷에 올라가지 않아요.</p>
 
-  <button class="btn add" id="addBtn">＋ 파일 넣기 (PDF·사진)</button>
-  <input type="file" id="picker" multiple accept="application/pdf,.pdf,image/*" hidden>
+  <div class="addrow">
+    <button class="btn add" id="addImg">＋ 사진 넣기</button>
+    <button class="btn add" id="addPdf">＋ PDF 넣기</button>
+  </div>
+  <p class="tip">여러 개를 한 번에 고를 수 있어요. 고른 뒤 위쪽의 [완료]나 [선택]을 누르세요.<br>PDF 창에서는 첫 파일을 <b>꾹 누르면</b> 여러 개를 고를 수 있어요.</p>
+  <input type="file" id="pickImg" multiple accept="image/*" hidden>
+  <input type="file" id="pickPdf" multiple accept="application/pdf,.pdf" hidden>
 
   <ul id="list"></ul>
 
@@ -65,8 +73,9 @@ const files = [];
 const $ = id => document.getElementById(id);
 let lastResult = null;
 
-$('addBtn').onclick = () => $('picker').click();
-$('picker').onchange = e => {
+$('addImg').onclick = () => $('pickImg').click();
+$('addPdf').onclick = () => $('pickPdf').click();
+$('pickImg').onchange = $('pickPdf').onchange = e => {
   let skipped = [];
   for (const f of e.target.files) {
     if (isPdf(f) || f.type.startsWith('image/')) files.push(f);
