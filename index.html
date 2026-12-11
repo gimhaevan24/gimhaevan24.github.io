@@ -35,7 +35,16 @@ a.telnum.top svg{width:22px;height:22px}
 a.telnum.big{font-size:32px !important;border-width:1.5px}
 a.telnum.big svg{width:30px;height:30px}
 a.telnum svg{stroke-width:2.4}
-a.telnum.big{background:#F4F0E8 !important;color:#0E1A2F !important;border:1px solid #C9B48A}</style>
+a.telnum.big{background:#F4F0E8 !important;color:#0E1A2F !important;border:1px solid #C9B48A}
+/* 문의폼 */
+#inquiry-form label{display:flex;flex-direction:column;gap:6px;font-size:17px;font-weight:700;color:#0E1A2F}
+#inquiry-form input,#inquiry-form textarea,#inquiry-form select{font:inherit;font-weight:400;font-size:18px;padding:14px 16px;border:1px solid #C9B48A;border-radius:12px;background:#FFFFFF;color:#0E1A2F;min-height:52px;box-sizing:border-box;width:100%}
+#inquiry-form textarea{min-height:110px;resize:vertical}
+#inquiry-form input:focus,#inquiry-form textarea:focus,#inquiry-form select:focus{outline:2px solid #B08D4F;outline-offset:1px}
+#inquiry-form .req{color:#A2462E}
+#inquiry-form .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+#inq-status{font-size:18px;font-weight:700;margin:0}
+</style>
 </head>
 <body>
 <div style="background: #F4F0E8; color: #0E1A2F; font-family: 'Noto Sans KR', sans-serif">
@@ -51,6 +60,7 @@ a.telnum.big{background:#F4F0E8 !important;color:#0E1A2F !important;border:1px s
         <a href="#price" style="text-decoration: none; color: #3A4558">요금</a>
         <a href="#how" style="text-decoration: none; color: #3A4558">예약 방법</a>
         <a href="#faq" style="text-decoration: none; color: #3A4558">자주 묻는 질문</a>
+        <a href="#inquiry" style="text-decoration: none; color: #3A4558">문의 남기기</a>
       </nav>
       <a class="telnum top" href="tel:010-2029-8289" style="display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 999px; background: #0E1A2F; color: #F4F0E8; font-weight: 700; font-size: 17px; text-decoration: none">
         <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
@@ -74,6 +84,7 @@ a.telnum.big{background:#F4F0E8 !important;color:#0E1A2F !important;border:1px s
           <a href="https://pf.kakao.com/_RxhVeX/chat" style="display: flex; align-items: center; min-height: 60px; padding: 0 26px; border-radius: 999px; background: #FEE500; color: #191919; font-weight: 700; font-size: 19px; text-decoration: none">카톡 상담</a>
           <a href="sms:01020298289" style="display: flex; align-items: center; min-height: 60px; padding: 0 26px; border-radius: 999px; border: 1px solid #0E1A2F; color: #0E1A2F; font-size: 19px; text-decoration: none">문자 상담</a>
           <a href="#price" style="display: flex; align-items: center; min-height: 60px; padding: 0 28px; border-radius: 999px; border: 1px solid #7E6028; color: #0E1A2F; font-size: 19px; text-decoration: none">요금 보기</a>
+          <a href="#inquiry" style="display: flex; align-items: center; min-height: 60px; padding: 0 28px; border-radius: 999px; border: 1px solid #7E6028; color: #0E1A2F; font-size: 19px; text-decoration: none">문의 남기기</a>
         </div>
       </div>
       </div>
@@ -251,6 +262,34 @@ a.telnum.big{background:#F4F0E8 !important;color:#0E1A2F !important;border:1px s
   </section>
 
 
+  <section id="inquiry" style="background: #ECE6D8">
+    <div style="max-width: 860px; margin: 0 auto; padding: 88px 24px; display: flex; flex-direction: column; gap: 24px">
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <h2 style="margin: 0; font-family: 'Nanum Myeongjo', serif; font-size: 40px">문의 남기기</h2>
+        <p style="margin: 0; font-size: 18px; line-height: 1.6; color: #3A4558">전화가 어려우시면 아래에 남겨 주세요. 확인하는 대로 전화드릴게요.</p>
+      </div>
+      <form id="inquiry-form" novalidate style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px 20px; position: relative">
+        <label>이름<input name="name" autocomplete="name" maxlength="50" placeholder="홍길동"></label>
+        <label>전화번호 <span class="req">(필수)</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20" placeholder="010-0000-0000"></label>
+        <label>날짜<input name="ride_date" type="date"></label>
+        <label>시간<input name="ride_time" type="time"></label>
+        <label>출발지<input name="origin" maxlength="100" placeholder="예: 김해공항"></label>
+        <label>도착지<input name="destination" maxlength="100" placeholder="예: 해운대"></label>
+        <label>인원<select name="passengers"><option value="">선택</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option value="7">7명 이상</option></select></label>
+        <label style="grid-column: 1 / -1">하실 말씀<textarea name="message" maxlength="1000" placeholder="비행기 편명, 짐 개수, 카시트 등"></textarea></label>
+        <div class="hp" aria-hidden="true"><label>웹사이트<input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <label style="grid-column: 1 / -1; flex-direction: row; align-items: flex-start; gap: 10px; font-weight: 400; font-size: 16px; line-height: 1.6">
+          <input name="agree" type="checkbox" required style="width: 24px; height: 24px; min-height: 0; margin-top: 2px; flex: none">
+          <span><b>개인정보 수집·이용에 동의해요 (필수)</b><br>받는 것: 이름, 전화번호, 이동 정보 · 쓰는 곳: 예약 상담 연락 · 보관: 상담이 끝나고 1년 뒤 삭제</span>
+        </label>
+        <div style="grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 16px">
+          <button type="submit" style="min-height: 60px; padding: 0 40px; border: 0; border-radius: 999px; background: #0E1A2F; color: #F4F0E8; font: inherit; font-size: 20px; font-weight: 700; cursor: pointer">문의 보내기</button>
+          <p id="inq-status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </div>
+  </section>
+
   <section id="app" style="max-width: 1240px; margin: 0 auto; padding: 0 24px 64px">
     <div style="background: #FFFFFF; border: 1px solid #DDD6C8; border-radius: 20px; padding: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 20px 28px">
       <img src="img/icon-192.png" alt="" style="width: 72px; height: 72px; border-radius: 18px">
@@ -294,11 +333,52 @@ if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js'); }
   window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; });
   btn.addEventListener('click', function () {
     if (deferred) { deferred.prompt(); deferred = null; return; }
+    var ua = navigator.userAgent;
+    if (/KAKAOTALK/i.test(ua)) { location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(location.href); return; }
+    if (/NAVER\(inapp/i.test(ua) || /; wv\)/i.test(ua)) {
+      help.textContent = '지금은 앱 안의 작은 인터넷 창이라 설치가 안 돼요. 오른쪽 아래(또는 위) 점 세 개를 누르고 「다른 브라우저로 열기」(아이폰은 「Safari로 열기」)를 눌러 주세요.';
+      help.style.color = '#0E1A2F'; help.style.fontWeight = '700';
+      help.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      return;
+    }
     var ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
     help.textContent = ios
-      ? '아이폰: 사파리 아래쪽 공유 버튼(네모에 화살표)을 누르고 「홈 화면에 추가」를 눌러 주세요.'
-      : '안드로이드: 크롬 오른쪽 위 점 세 개(⋮)를 누르고 「홈 화면에 추가」 또는 「앱 설치」를 눌러 주세요.';
+      ? '이미 깔려 있다면 홈 화면의 「대형밴24」 아이콘을 눌러 주세요. 아직이면 사파리 아래쪽 공유 버튼(네모에 화살표)을 누르고 「홈 화면에 추가」를 눌러 주세요.'
+      : '이미 깔려 있다면 홈 화면의 「대형밴24」 아이콘을 눌러 주세요. 아직이면 크롬 오른쪽 위 점 세 개(⋮)를 누르고 「홈 화면에 추가」 또는 「앱 설치」를 눌러 주세요.';
+    help.style.color = '#0E1A2F'; help.style.fontWeight = '700';
+    help.scrollIntoView({ block: 'center', behavior: 'smooth' });
   });
+})();
+</script>
+<script>
+// 문의폼
+(function () {
+  var form = document.getElementById('inquiry-form');
+  var status = document.getElementById('inq-status');
+  var btn = form.querySelector('button[type=submit]');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = form.elements;
+    var digits = (f.phone.value || '').replace(/\D/g, '');
+    if (!/^0\d{8,10}$/.test(digits)) { show('전화번호를 다시 확인해 주세요.', true); f.phone.focus(); return; }
+    if (!f.agree.checked) { show('개인정보 수집·이용에 동의해 주세요.', true); f.agree.focus(); return; }
+    btn.disabled = true; btn.textContent = '보내는 중…'; show('', false);
+    fetch('https://gimhaevan24-homepage.vercel.app/api/inquiry', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: f.name.value, phone: f.phone.value, ride_date: f.ride_date.value, ride_time: f.ride_time.value,
+        origin: f.origin.value, destination: f.destination.value, passengers: f.passengers.value,
+        message: f.message.value, website: f.website.value, agree: f.agree.checked, page_url: location.href
+      })
+    }).then(function (r) { return r.json().then(function (d) { return { ok: r.ok && d.ok, d: d }; }); })
+      .then(function (x) {
+        if (x.ok) { form.reset(); show('접수됐어요. 확인하는 대로 전화드릴게요. 급하시면 010-2029-8289로 전화 주세요.', false); }
+        else { show((x.d && x.d.error) || '보내지 못했어요. 010-2029-8289로 전화 주세요.', true); }
+      })
+      .catch(function () { show('인터넷 연결이 불안정해요. 010-2029-8289로 전화 주세요.', true); })
+      .then(function () { btn.disabled = false; btn.textContent = '문의 보내기'; });
+  });
+  function show(t, bad) { status.textContent = t; status.style.color = bad ? '#A2462E' : '#2E6B3A'; }
 })();
 </script>
 </body>
