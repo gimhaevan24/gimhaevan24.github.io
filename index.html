@@ -1,6 +1,32 @@
 <!doctype html>
 <html lang="ko">
 <head>
+<script>
+(() => {
+  const id = 'G-2ZNRD5PCTJ';
+  if (location.hostname !== 'gimhaevan24.github.io') return;
+  if (!/^G-[A-Z0-9]+$/.test(id) || location.protocol !== 'https:') return;
+  window.dataLayer = window.dataLayer || [];
+  function track() { window.dataLayer.push(arguments); }
+  track('js', new Date());
+  track('config', id, {
+    allow_google_signals: false, allow_ad_personalization_signals: false
+  });
+  const script = document.createElement('script');
+  script.async = true;
+  script.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+  document.head.append(script);
+  document.addEventListener('click', e => {
+    const link = e.target.closest('a[href]');
+    if (!link) return;
+    let channel;
+    if (link.protocol === 'tel:') channel = 'phone';
+    else if (link.protocol === 'sms:') channel = 'sms';
+    else if (link.hostname === 'pf.kakao.com' && link.pathname.endsWith('/chat')) channel = 'kakao';
+    if (channel) track('event', 'contact_click', {channel});
+  }, true);
+})();
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>김해공항대형밴콜센타24 · 김해공항 대형택시 스타리아 라운지 예약</title>
