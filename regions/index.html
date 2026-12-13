@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>지역별 안내 | 김해공항대형밴콜센타24</title>
+<link rel="canonical" href="https://gimhaevan24.github.io/regions/"><script>
+(() => {
+  const id = 'G-2ZNRD5PCTJ';
+  if (location.hostname !== 'gimhaevan24.github.io') return;
+  if (!/^G-[A-Z0-9]+$/.test(id) || location.protocol !== 'https:') return;
+  window.dataLayer = window.dataLayer || [];
+  function track() { window.dataLayer.push(arguments); }
+  track('js', new Date());
+  track('config', id, {
+    allow_google_signals: false, allow_ad_personalization_signals: false
+  });
+  const script = document.createElement('script');
+  script.async = true;
+  script.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+  document.head.append(script);
+  document.addEventListener('click', e => {
+    const link = e.target.closest('a[href]');
+    if (!link) return;
+    let channel;
+    if (link.protocol === 'tel:') channel = 'phone';
+    else if (link.protocol === 'sms:') channel = 'sms';
+    else if (link.hostname === 'pf.kakao.com' && link.pathname.endsWith('/chat')) channel = 'kakao';
+    if (channel) track('event', 'contact_click', {channel});
+  }, true);
+})();
+</script>
+<style>
+body{background:#f7f4ed;color:#101e34;font:17px/1.6 "Malgun Gothic",sans-serif;max-width:900px;margin:auto;padding:26px 5%;word-break:keep-all}a{color:inherit;text-decoration:none}header{border-bottom:1px solid #dcd4c5;padding-bottom:20px}h1{font: bold clamp(27px,5vw,44px) serif;margin:42px 0 10px}p{color:#48566b}nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:12px;margin:28px 0}nav a{background:white;border:1px solid #ded6c6;border-radius:14px;padding:15px;font-weight:bold}span{float:right;color:#815f24}nav a:hover,nav a:focus-visible{background:#10213b;color:white}footer a{color:#795719;text-decoration:underline}
+</style></head><body><header><a href="../index.html">‹ 김해공항대형밴콜센타24</a></header>
+<main><h1>김해공항과 오가는 지역을 선택하세요</h1><p>지역을 누르면 해당 구간의 요금과 예약 방법을 확인할 수 있습니다.</p><nav><a href="../geoje/index.html">거제 <span>›</span></a><a href="../gwangyang/index.html">광양 <span>›</span></a><a href="../gwangju/index.html">광주 <span>›</span></a><a href="../gumi/index.html">구미 <span>›</span></a><a href="../daegu/index.html">대구 <span>›</span></a><a href="../masan/index.html">마산 <span>›</span></a><a href="../mokpo/index.html">목포 <span>›</span></a><a href="../sacheon/index.html">사천 <span>›</span></a><a href="../samcheonpo/index.html">삼천포 <span>›</span></a><a href="../suncheon/index.html">순천 <span>›</span></a><a href="../andong/index.html">안동 <span>›</span></a><a href="../yangsan/index.html">양산 <span>›</span></a><a href="../yeosu/index.html">여수 <span>›</span></a><a href="../yeongcheon/index.html">영천 <span>›</span></a><a href="../jinju/index.html">진주 <span>›</span></a><a href="../jinhae/index.html">진해 <span>›</span></a><a href="../changwon/index.html">창원 <span>›</span></a><a href="../pohang/index.html">포항 <span>›</span></a><a href="../hadong/index.html">하동 <span>›</span></a><a href="../haeundae/index.html">해운대 <span>›</span></a></nav></main>
+<footer>찾으시는 지역이 없나요? <a href="../index.html#inquiry">직접 문의하기</a></footer></body></html>
