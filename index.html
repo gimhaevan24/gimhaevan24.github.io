@@ -363,6 +363,27 @@ a.telnum.big{background:#F4F0E8 !important;color:#0E1A2F !important;border:1px s
 </div>
 <script>
 if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js'); }
+// 깔아 둔 앱을 다시 열었을 때, 홈페이지가 바뀌었으면 새 화면을 불러와요.
+(function () {
+  function check() {
+    if (document.visibilityState !== 'visible') return;
+    fetch(location.pathname, { method: 'HEAD', cache: 'no-store' }).then(function (r) {
+      var latest = r.headers.get('last-modified');
+      if (!r.ok || !latest) return;
+      if (Date.parse(latest) - Date.parse(document.lastModified) < 2000) return; // 지금 화면이 최신
+      // 손님이 문의를 적고 있거나 AI 상담 중이면 화면을 바꾸지 않아요.
+      var typing = Array.prototype.some.call(document.querySelectorAll('input, textarea'), function (el) {
+        return el.type !== 'checkbox' && el.type !== 'hidden' && el.value !== el.defaultValue;
+      });
+      if (typing || document.querySelectorAll('#chat-log .msg').length > 1) return;
+      if (sessionStorage.getItem('van24-reloaded') === latest) return; // 같은 새 화면은 한 번만
+      sessionStorage.setItem('van24-reloaded', latest);
+      location.reload();
+    }).catch(function () {});
+  }
+  document.addEventListener('visibilitychange', check);
+  window.addEventListener('pageshow', check);
+})();
 (function () {
   var btn = document.getElementById('app-btn');
   var help = document.getElementById('app-help');
