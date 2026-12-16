@@ -106,6 +106,7 @@ a.telnum.big{background:#F4F0E8 !important;color:#0E1A2F !important;border:1px s
         <a href="regions/index.html" style="text-decoration: none; color: #3A4558">지역 안내</a>
         <a href="#how" style="text-decoration: none; color: #3A4558">예약 방법</a>
         <a href="#faq" style="text-decoration: none; color: #3A4558">자주 묻는 질문</a>
+        <a href="#review" style="text-decoration: none; color: #3A4558">이용 후기</a>
         <a href="#inquiry" style="text-decoration: none; color: #3A4558">문의 남기기</a>
       </nav>
       <a class="telnum top" href="tel:010-2029-8289" style="display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 999px; background: #0E1A2F; color: #F4F0E8; font-weight: 700; font-size: 17px; text-decoration: none">
@@ -131,6 +132,7 @@ a.telnum.big{background:#F4F0E8 !important;color:#0E1A2F !important;border:1px s
           <a href="sms:01020298289" style="display: flex; align-items: center; min-height: 60px; padding: 0 26px; border-radius: 999px; border: 1px solid #0E1A2F; color: #0E1A2F; font-size: 19px; text-decoration: none">문자 상담</a>
           <a href="regions/index.html" style="display: flex; align-items: center; min-height: 60px; padding: 0 28px; border-radius: 999px; border: 1px solid #7E6028; color: #0E1A2F; font-size: 19px; text-decoration: none">지역별 안내</a>
           <a href="#inquiry" style="display: flex; align-items: center; min-height: 60px; padding: 0 28px; border-radius: 999px; border: 1px solid #7E6028; color: #0E1A2F; font-size: 19px; text-decoration: none">문의 남기기</a>
+          <a href="#review" style="display: flex; align-items: center; min-height: 60px; padding: 0 28px; border-radius: 999px; border: 1px solid #7E6028; color: #0E1A2F; font-size: 19px; text-decoration: none">이용 후기</a>
         </div>
       </div>
       </div>
@@ -281,6 +283,17 @@ a.telnum.big{background:#F4F0E8 !important;color:#0E1A2F !important;border:1px s
   </section>
 
 
+  <section id="review" style="border-top: 1px solid #DDD6C8">
+    <div style="max-width: 1240px; margin: 0 auto; padding: 88px 24px; display: flex; flex-direction: column; gap: 32px">
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <h2 style="margin: 0; font-family: 'Nanum Myeongjo', serif; font-size: 40px">이용 후기</h2>
+        <p style="margin: 0; font-size: 18px; line-height: 1.6; color: #3A4558">블로그에 올린 실제 운행 이야기예요. 누르면 사진과 글을 모두 볼 수 있어요.</p>
+      </div>
+      <div id="review-list" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px"></div>
+      <a href="https://blog.naver.com/gimhaeairpot" target="_blank" rel="noopener" style="align-self: center; display: flex; align-items: center; min-height: 56px; padding: 0 32px; border-radius: 999px; border: 1px solid #0E1A2F; color: #0E1A2F; font-size: 18px; font-weight: 700; text-decoration: none">블로그에서 더 보기 ›</a>
+    </div>
+  </section>
+
   <section id="inquiry" style="background: #ECE6D8">
     <div style="max-width: 860px; margin: 0 auto; padding: 88px 24px; display: flex; flex-direction: column; gap: 24px">
       <div style="display: flex; flex-direction: column; gap: 10px">
@@ -405,6 +418,23 @@ if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js'); }
       .then(function () { btn.disabled = false; btn.textContent = '문의 보내기'; });
   });
   function show(t, bad) { status.textContent = t; status.style.color = bad ? '#A2462E' : '#2E6B3A'; }
+})();
+// 이용 후기: 블로그에서 가져온 reviews.json 을 보여 줘요 (최신 6건)
+(function () {
+  var list = document.getElementById('review-list');
+  function el(tag, css, text) { var e = document.createElement(tag); e.style.cssText = css; if (text) e.textContent = text; return e; }
+  fetch('reviews.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (rows) {
+    rows.slice(0, 6).forEach(function (r) {
+      var a = el('a', 'background:#FFFFFF;border:1px solid #DDD6C8;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:#0E1A2F');
+      a.href = r.link; a.target = '_blank'; a.rel = 'noopener';
+      if (r.image) { var img = el('img', 'width:100%;height:220px;object-fit:cover'); img.alt = ''; img.loading = 'lazy'; img.referrerPolicy = 'no-referrer'; img.src = r.image; a.appendChild(img); }
+      var body = el('div', 'padding:22px;display:flex;flex-direction:column;gap:8px');
+      body.appendChild(el('h3', 'margin:0;font-size:19px;line-height:1.45;word-break:keep-all', r.title.split('｜')[0].split('|')[0].trim()));
+      body.appendChild(el('p', 'margin:0;font-size:16px;line-height:1.6;color:#3A4558', r.text + '…'));
+      body.appendChild(el('p', 'margin:0;font-size:14px;color:#7E6028', r.date.replace(/-/g, '.') + ' · 블로그에서 보기 ›'));
+      a.appendChild(body); list.appendChild(a);
+    });
+  }).catch(function () {});
 })();
 // AI 상담 챗봇
 (function () {
