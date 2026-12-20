@@ -1,5 +1,5 @@
 # 네이버 블로그에서 후기 글을 가져와 reviews.json 에 쌓아요.
-# 후기 글: 제목이나 분류에 "후기"가 들어간 글.
+# 후기 글: 제목이나 분류에 "후기"가 들어간 글. 단, "맛집" 글은 빼요.
 import html, json, re, urllib.request
 import xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
@@ -18,7 +18,8 @@ def main():
         date = parsedate_to_datetime(i.findtext('pubDate')).strftime('%Y-%m-%d')
         dates.append(date)
         title = (i.findtext('title') or '').strip()
-        if '후기' not in title + (i.findtext('category') or ''):
+        words = title + (i.findtext('category') or '')
+        if '후기' not in words or '맛집' in words:
             continue
         link = i.findtext('link').split('?')[0]
         desc = i.findtext('description') or ''
@@ -30,7 +31,7 @@ def main():
     old = json.loads(OUT.read_text(encoding='utf-8')) if OUT.exists() else []
     # 최근 글 목록에서 사라진(지웠거나 제목을 바꾼) 글은 빼고, 오래되어 밀려난 글은 남겨요.
     oldest = min(dates)
-    merged = {r['link']: r for r in old if r['date'] <= oldest}
+    merged = {r['link']: r for r in old if r['date'] <= oldest and '맛집' not in r['title']}
     merged.update(found)
     out = sorted(merged.values(), key=lambda r: (r['date'], r['link']), reverse=True)
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
