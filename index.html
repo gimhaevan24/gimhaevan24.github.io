@@ -17,6 +17,11 @@
   script.async = true;
   script.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
   document.head.append(script);
+  window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+  const clarityScript = document.createElement('script');
+  clarityScript.async = true;
+  clarityScript.src = 'https://www.clarity.ms/tag/zxh0yklcr8';
+  document.head.append(clarityScript);
   document.addEventListener('click', e => {
     const link = e.target.closest('a[href]');
     if (!link) return;
@@ -24,7 +29,7 @@
     if (link.protocol === 'tel:') channel = 'phone';
     else if (link.protocol === 'sms:') channel = 'sms';
     else if (link.hostname === 'pf.kakao.com' && link.pathname.endsWith('/chat')) channel = 'kakao';
-    if (channel) track('event', 'contact_click', {channel});
+    if (channel) { track('event', 'contact_click', {channel}); window.clarity('event', 'contact_' + channel); }
   }, true);
 })();
 </script>
@@ -300,7 +305,7 @@ a.telnum.big{background:#F4F0E8 !important;color:#0E1A2F !important;border:1px s
         <h2 style="margin: 0; font-family: 'Nanum Myeongjo', serif; font-size: 40px">문의 남기기</h2>
         <p style="margin: 0; font-size: 18px; line-height: 1.6; color: #3A4558">전화가 어려우시면 아래에 남겨 주세요. 확인하는 대로 전화드릴게요.</p>
       </div>
-      <form id="inquiry-form" novalidate style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px 20px; position: relative">
+      <form id="inquiry-form" data-clarity-mask="true" novalidate style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px 20px; position: relative">
         <label>이름<input name="name" autocomplete="name" maxlength="50" placeholder="홍길동"></label>
         <label>전화번호 <span class="req">(필수)</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20" placeholder="010-0000-0000"></label>
         <label>날짜<input name="ride_date" type="date"></label>
@@ -352,10 +357,10 @@ a.telnum.big{background:#F4F0E8 !important;color:#0E1A2F !important;border:1px s
   <footer style="max-width: 1240px; margin: 0 auto; padding: 32px 24px; font-size: 14px; line-height: 1.8; color: #5F6878">
     김해공항대형밴콜센타24 · 대표 송성희 · 사업자등록번호 857-47-01278 · 중개 서비스업<br>
     배차된 기사님이 운행하며, 본 콜센터는 예약 접수와 배차를 도와드립니다.
-  </footer>
+  <br>더 나은 안내를 위해 방문 분석 도구(Google 애널리틱스, Microsoft Clarity)를 사용해요. 화면에서 움직인 모습이 기록되며, 입력한 내용은 가려져요.</footer>
 </div>
 <button id="chat-fab" type="button" aria-controls="chat-box" aria-expanded="false"><span class="dot"></span>AI 상담</button>
-<div id="chat-box" role="dialog" aria-label="AI 상담">
+<div id="chat-box" data-clarity-mask="true" role="dialog" aria-label="AI 상담">
   <div id="chat-head"><div><b>AI 상담</b><small>궁금한 것을 물어보세요 · 예약은 전화로</small></div><button id="chat-close" type="button" aria-label="닫기">×</button></div>
   <div id="chat-log" aria-live="polite"><div class="msg bot">안녕하세요, 김해공항대형밴 콜센타24예요. 차량, 인원, 짐, 예약 방법 등 궁금한 것을 물어보세요.</div></div>
   <form id="chat-form"><input id="chat-input" maxlength="500" autocomplete="off" placeholder="질문을 적어 주세요"><button id="chat-send" type="submit">보내기</button></form>

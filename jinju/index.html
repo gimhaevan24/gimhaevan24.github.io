@@ -22,6 +22,11 @@
   script.async = true;
   script.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
   document.head.append(script);
+  window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+  const clarityScript = document.createElement('script');
+  clarityScript.async = true;
+  clarityScript.src = 'https://www.clarity.ms/tag/zxh0yklcr8';
+  document.head.append(clarityScript);
   document.addEventListener('click', e => {
     const link = e.target.closest('a[href]');
     if (!link) return;
@@ -29,7 +34,7 @@
     if (link.protocol === 'tel:') channel = 'phone';
     else if (link.protocol === 'sms:') channel = 'sms';
     else if (link.hostname === 'pf.kakao.com' && link.pathname.endsWith('/chat')) channel = 'kakao';
-    if (channel) track('event', 'contact_click', {channel});
+    if (channel) { track('event', 'contact_click', {channel}); window.clarity('event', 'contact_' + channel); }
   }, true);
 })();
 </script>
@@ -66,7 +71,7 @@
 </table>
 <p>표에 없는 동네는 주소를 알려 주시면 요금을 안내합니다.</p></article>
 <article id="inquiry"><h2>진주 ↔ 김해공항 문의 남기기</h2>
-<p>연락처를 남겨 주시면 확인 후 전화드려요. 요금과 배차를 상담한 뒤 예약이 확정됩니다.</p><form id="inquiry-form" novalidate style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px 20px; position: relative">
+<p>연락처를 남겨 주시면 확인 후 전화드려요. 요금과 배차를 상담한 뒤 예약이 확정됩니다.</p><form id="inquiry-form" data-clarity-mask="true" novalidate style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px 20px; position: relative">
         <label>이름<input name="name" autocomplete="name" maxlength="50" placeholder="홍길동"></label>
         <label>전화번호 <span class="req">(필수)</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20" placeholder="010-0000-0000"></label>
         <label>날짜<input name="ride_date" type="date"></label>
@@ -92,7 +97,7 @@
 <details><summary>골프백과 캐리어를 같이 실을 수 있나요?</summary><p>골프 4인은 골프백 4개와 캐리어 4개를 한 번에 싣고 탈 수 있습니다. 골프 이동은 4명까지를 권해 드리고, 짐이 많으면 개수를 미리 알려 주세요.</p></details>
 <details><summary>요금에 통행료가 포함되어 있나요?</summary><p>네, 포함된 요금입니다. 경유지가 있으면 추가 요금이 있습니다.</p></details>
 <details><summary>새벽 비행기도 예약할 수 있나요?</summary><p>예약 상담은 24시간 받습니다. 날짜와 비행기 시간, 승차 위치를 알려 주시면 배차 가능 여부와 출발 시간을 확인해 드립니다.</p></details></article></main>
-<footer>김해공항대형밴콜센타24 · 대표 송성희 · 사업자등록번호 857-47-01278<br>예약 접수와 배차를 중개하며 실제 운행은 배차된 기사님이 담당합니다.</footer><script>
+<footer>김해공항대형밴콜센타24 · 대표 송성희 · 사업자등록번호 857-47-01278<br>예약 접수와 배차를 중개하며 실제 운행은 배차된 기사님이 담당합니다.<br>더 나은 안내를 위해 방문 분석 도구(Google 애널리틱스, Microsoft Clarity)를 사용해요. 화면에서 움직인 모습이 기록되며, 입력한 내용은 가려져요.</footer><script>
 // 문의폼
 (function () {
   var form = document.getElementById('inquiry-form');
