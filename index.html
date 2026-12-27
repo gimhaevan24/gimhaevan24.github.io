@@ -56,6 +56,36 @@
 body{margin:0}
 html{scroll-behavior:smooth}
 a{color:#7A5A22}a:hover{color:#0E1A2F}
+/* 벤츠 스프린터 */
+#sprinter{background:#0A0F1A;color:#F4F0E8;scroll-margin-top:0}
+#sprinter .sp-in{max-width:1240px;margin:0 auto;padding:104px 24px;display:flex;flex-direction:column;gap:56px}
+#sprinter p,#sprinter h2,#sprinter h3,#sprinter dl,#sprinter dd,#sprinter figure{margin:0}
+#sprinter h2,#sprinter h3{font-family:'Nanum Myeongjo',serif;font-weight:800;word-break:keep-all}
+#sprinter .sp-top{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:64px;align-items:center}
+#sprinter .sp-front{width:100%;height:600px;object-fit:cover;object-position:50% 45%;display:block;border-radius:4px}
+#sprinter .sp-txt{display:flex;flex-direction:column;gap:26px}
+#sprinter .sp-eye{font-size:16px;letter-spacing:.18em;color:#D8C08E}
+#sprinter h2{font-size:clamp(34px,4.2vw,54px);line-height:1.28}
+#sprinter .sp-lead{font-size:18px;line-height:1.75;color:#C9D0DC;word-break:keep-all}
+#sprinter .sp-spec{display:flex;flex-direction:column;border-top:1px solid #3A3B3C}
+#sprinter .sp-spec div{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid #3A3B3C;font-size:18px}
+#sprinter dt{color:#AEB8CA;white-space:nowrap}
+#sprinter dd{font-weight:700;text-align:right;word-break:keep-all}
+#sprinter .sp-pics{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:16px}
+#sprinter .sp-pics img{width:100%;height:400px;object-fit:cover;display:block;border-radius:4px}
+#sprinter figcaption{font-size:16px;color:#AEB8CA;margin-top:12px}
+#sprinter .sp-fare{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:32px 64px;align-items:center;border-top:1px solid #B08D4F;padding-top:48px}
+#sprinter h3{font-size:32px;line-height:1.35}
+#sprinter .sp-note{font-size:16px;line-height:1.7;color:#AEB8CA;margin-top:12px;word-break:keep-all}
+#sprinter .sp-price{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+#sprinter .sp-price span{display:block;font-size:18px;color:#D8C08E;margin-bottom:6px}
+#sprinter .sp-price b{font-size:clamp(32px,4.4vw,52px);line-height:1.2;font-weight:700;white-space:nowrap}
+#sprinter .sp-btns{display:flex;flex-wrap:wrap;gap:14px}
+#sprinter .sp-btns a{display:flex;align-items:center;min-height:60px;padding:0 32px;border-radius:999px;font-size:19px;font-weight:700;text-decoration:none}
+#sprinter .sp-call{background:#D8C08E;color:#0A0F1A}
+#sprinter .sp-talk{border:1px solid #D8C08E;color:#F4F0E8}
+#sprinter a:focus-visible{outline:3px solid #F4F0E8;outline-offset:3px}
+@media (max-width:860px){#sprinter .sp-in{padding:72px 24px;gap:44px}#sprinter .sp-top,#sprinter .sp-fare{grid-template-columns:minmax(0,1fr);gap:36px}#sprinter .sp-front{height:auto;aspect-ratio:4/5}#sprinter .sp-pics{grid-template-columns:1fr 1fr;gap:20px 12px}#sprinter .sp-pics figure:first-child{grid-column:1/-1}#sprinter .sp-pics img{height:230px}#sprinter .sp-pics figure:first-child img{height:auto;aspect-ratio:1}#sprinter .sp-price{gap:16px}}
 @media (max-width: 720px){.topnav{display:none !important}}
 /* 전화번호 버튼 (깔끔한 글씨·색) */
 a.telnum{font-family:'Noto Sans KR',sans-serif !important;font-weight:900 !important;letter-spacing:.02em;font-variant-numeric:tabular-nums;transition:background .2s,border-color .2s}
@@ -105,8 +135,9 @@ a.telnum.big{background:#F4F0E8 !important;color:#0E1A2F !important;border:1px s
         <img src="img/mark.webp" alt="" style="height: 44px; width: auto">
         <span style="font-family: 'Noto Sans KR', sans-serif; font-weight: 700; font-size: 20px">김해공항대형밴콜센타<span style="color: #7E6028">24</span></span>
       </a>
-      <nav class="topnav" style="display: flex; flex-wrap: wrap; gap: 24px; font-size: 16px">
+      <nav class="topnav" style="display: flex; flex-wrap: wrap; gap: 12px 13px; font-size: 16px">
         <a href="#service" style="text-decoration: none; color: #3A4558">서비스</a>
+        <a href="#sprinter" style="text-decoration: none; color: #3A4558">스프린터</a>
         <a href="#car" style="text-decoration: none; color: #3A4558">차량</a>
         <a href="regions/index.html" style="text-decoration: none; color: #3A4558">지역 안내</a>
         <a href="#how" style="text-decoration: none; color: #3A4558">예약 방법</a>
@@ -164,6 +195,7 @@ a.telnum.big{background:#F4F0E8 !important;color:#0E1A2F !important;border:1px s
       <a href="geoje/index.html" style="display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 60px; padding: 0 20px; border-radius: 14px; border: 1px solid #DDD6C8; background: #FFFFFF; color: #0E1A2F; text-decoration: none"><span style="font-size: 20px; font-weight: 700">거제</span><span style="font-size: 20px; color: #7A5A22; font-weight: 700; white-space: nowrap">15만~18만 원 ›</span></a>
     </div>
     <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #4E586A">통행료 포함 요금이에요. 경유하시면 추가 요금이 있어요. 동네를 알려 주시면 정확히 안내해 드려요.</p>
+    <a href="#sprinter" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 12px; min-height: 68px; padding: 12px 20px; box-sizing: border-box; border-radius: 14px; background: #0A0F1A; color: #F4F0E8; text-decoration: none"><span style="font-size: 20px; font-weight: 700">벤츠 스프린터 11인승</span><span style="font-size: 17px; color: #D8C08E; font-weight: 700">전 좌석 의전석 · 자세히 보기 ›</span></a>
     <a href="regions/index.html" style="align-self: flex-start; display: flex; align-items: center; min-height: 52px; padding: 0 26px; border-radius: 999px; background: #0E1A2F; color: #F4F0E8; font-size: 18px; font-weight: 700; text-decoration: none">다른 지역 요금 보기 ›</a>
   </section>
 
@@ -230,6 +262,34 @@ a.telnum.big{background:#F4F0E8 !important;color:#0E1A2F !important;border:1px s
             <a href="https://claude.ai/artifact/6mhDQqQc9JqZDbc3r9eCKE" target="_blank" rel="noopener" style="align-self: flex-start; display: flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid #0E1A2F; color: #0E1A2F; font-size: 16px; font-weight: 700; text-decoration: none">자세히 보기 ›</a>
           </div>
         </div>
+    </div>
+  </section>
+
+  <section id="sprinter" aria-labelledby="sprinter-title">
+    <div class="sp-in">
+      <div class="sp-top">
+        <img class="sp-front" loading="lazy" src="img/sprinter-front.webp" alt="나무 그늘 아래 서 있는 검정 벤츠 스프린터 정면">
+        <div class="sp-txt">
+          <p class="sp-eye">Mercedes-Benz Sprinter</p>
+          <h2 id="sprinter-title">벤츠 스프린터,<br>전 좌석 의전석</h2>
+          <p class="sp-lead">어느 자리에 앉아도 의전석이에요. 귀한 손님을 모시는 날에도, 여덟 분이 함께 떠나는 골프 여행에도 한 차로 편안하게 모셔요.</p>
+          <dl class="sp-spec">
+            <div><dt>승차 인원</dt><dd>기사님 포함 11인승</dd></div>
+            <div><dt>좌석</dt><dd>전 좌석 의전석</dd></div>
+            <div><dt>골프 이동</dt><dd>8명까지 한 차로</dd></div>
+          </dl>
+        </div>
+      </div>
+      <div class="sp-pics">
+        <figure><img loading="lazy" src="img/sprinter-door.webp" alt="열린 옆문으로 보이는 아이보리와 남색 가죽 의전석" style="object-position:50% 62%"><figcaption>옆문으로 본 의전석</figcaption></figure>
+        <figure><img loading="lazy" src="img/sprinter-seat.webp" alt="팔걸이가 있는 아이보리 가죽 의전석 한 자리" style="object-position:38% 50%"><figcaption>팔걸이 독립 좌석</figcaption></figure>
+        <figure><img loading="lazy" src="img/sprinter-ceiling.webp" alt="기하학무늬 천장 조명이 켜진 스프린터 실내"><figcaption>은은한 천장 조명</figcaption></figure>
+      </div>
+      <div class="sp-fare">
+        <div><h3>스프린터 요금</h3><p class="sp-note">출발지와 일정, 인원을 알려 주시면 자세히 안내해 드려요. 다른 지역도 편하게 물어보세요.</p></div>
+        <div class="sp-price"><p><span>대구 지역</span><b>38만 원</b></p><p><span>안동</span><b>53만 원</b></p></div>
+      </div>
+      <div class="sp-btns"><a class="sp-call" href="tel:010-2029-8289">스프린터 전화 예약</a><a class="sp-talk" href="https://pf.kakao.com/_RxhVeX/chat">카톡 상담</a></div>
     </div>
   </section>
 
