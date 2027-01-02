@@ -1,0 +1,46 @@
+#fare3d{display:flex;flex-direction:column;gap:14px;color:#0E1A2F}
+#fare3d button{font:inherit;cursor:pointer;min-height:46px;border-radius:999px;border:1px solid #0E1A2F;background:#fff;color:#0E1A2F;padding:0 18px;font-weight:700}
+#fare3d button[aria-pressed=true]{background:#0E1A2F;color:#F4F0E8}
+#fare3d button:focus-visible,#fare3d a:focus-visible{outline:3px solid #C99A3E;outline-offset:2px}
+.f3-tabs{display:flex;flex-wrap:wrap;gap:8px}
+.f3-wrap{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:16px}
+.f3-stage{position:relative;height:620px;border-radius:22px;overflow:hidden;background:#101c33 url(img/fare-sea.webp) center/cover}
+.f3-stage svg{position:absolute;inset:0;width:100%;height:100%;user-select:none;-webkit-tap-highlight-color:transparent}
+.f3-hint{position:absolute;left:14px;top:12px;margin:0;padding:6px 14px;border-radius:999px;background:#F4F0E8;color:#0E1A2F;font-size:15px;font-weight:700;pointer-events:none}
+.f3-hint[hidden]{display:none}
+.f3-side path{fill:#5b4a2a;stroke:none}
+.f3-land path.y,.f3-land path.n{stroke-width:calc(var(--u,1)*1);vector-effect:non-scaling-stroke;cursor:pointer}
+.f3-land path.y{fill:#E9D6A8;stroke:#8a6d33;transition:fill .15s}
+.f3-land path.y:hover{fill:#F7E8BE}
+.f3-land path.n{fill:#C9C8C2;stroke:#8f938f}
+.f3-labels text{text-anchor:middle;font-weight:700;fill:#2b2210;paint-order:stroke;stroke:#F7EDD2;stroke-width:calc(var(--u,1)*3px);pointer-events:none}
+.f3-air{pointer-events:none}.f3-air circle{fill:#D2452F;stroke:#fff;stroke-width:calc(var(--u,1)*2px)}
+.f3-air text{font-weight:800;fill:#fff;paint-order:stroke;stroke:#0E1A2F;stroke-width:calc(var(--u,1)*4px)}
+.f3-pulse{animation:f3pulse 1.8s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes f3pulse{from{transform:scale(1);opacity:.8}to{transform:scale(3.6);opacity:0}}
+.f3-route{fill:none;stroke:#FFD46B;stroke-width:calc(var(--u,1)*3px);stroke-linecap:round;pointer-events:none}
+.f3-car{fill:#fff;stroke:#FFB400;stroke-width:calc(var(--u,1)*3px);pointer-events:none}
+.f3-shadow{fill:#000;opacity:.45;filter:blur(6px)}
+.f3-wall{fill:#93691f;stroke:#93691f;stroke-width:calc(var(--u,1)*.6px);vector-effect:non-scaling-stroke}
+.f3-face{fill:#FFD66E;stroke:#fff6d6;stroke-width:calc(var(--u,1)*.9px);vector-effect:non-scaling-stroke}
+.f3-face.off{fill:#E8E6DF}
+.f3-flag{pointer-events:none}.f3-flag rect{fill:#0E1A2F;stroke:#D8C08E;stroke-width:calc(var(--u,1)*1.5px)}
+.f3-flag line{stroke:#fff;stroke-width:calc(var(--u,1)*1.5px)}
+.f3-flag text{text-anchor:middle;font-weight:800}.f3-flag .a{fill:#fff}.f3-flag .b{fill:#FFD66E}
+.f3-card{border-radius:22px;overflow:hidden;background:#0A0F1A;color:#F4F0E8;display:flex;flex-direction:column}
+.f3-card img{width:100%;height:210px;object-fit:contain;background:#000}
+.f3-body{padding:18px 20px 22px;display:flex;flex-direction:column;gap:10px;overflow:auto;min-height:0;flex:1}
+.f3-body h3{margin:0;font:700 26px/1.3 'Nanum Myeongjo',serif}
+.f3-body p{margin:0;font-size:16px;line-height:1.6;color:#C8CFDC}
+.f3-body .f3-small{font-size:14px;color:#AEB8CA}
+.f3-body .f3-price{font-size:clamp(28px,3vw,36px);font-weight:800;color:#FFD66E;line-height:1.25}
+.f3-body ul{list-style:none;margin:0;padding:0}
+.f3-body li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid #ffffff22;font-size:15px;line-height:1.5}
+.f3-body li b{white-space:nowrap;color:#FFD66E}
+.f3-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+.f3-act a{display:flex;align-items:center;justify-content:center;flex:1 1 120px;min-height:50px;border-radius:999px;border:1px solid #D8C08E;color:#F4F0E8;text-decoration:none;font-weight:700}
+.f3-act a.call{background:#D8C08E;color:#0A0F1A}
+.f3-chips{display:flex;flex-direction:column;gap:12px}
+.f3-chips p{margin:0 0 6px;font-size:14px;font-weight:700;color:#7E6028}
+.f3-chips>div>div{display:flex;flex-wrap:wrap;gap:7px}
+@media (max-width:860px){.f3-wrap{grid-template-columns:minmax(0,1fr)}.f3-stage{height:min(112vw,520px)}.f3-body{overflow:visible}.f3-card img{height:190px}}
