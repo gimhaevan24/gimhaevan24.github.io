@@ -5,10 +5,10 @@ if (!root) return;
 const TILT = .8, K = 1000 / 3.5 / Math.cos(35.4 * Math.PI / 180);
 const xy = (lat, lon) => [(lon - 126.1) * 1000 / 3.5, (36.9 - lat) * K];
 const AIR = xy(35.179, 128.938);
-const VIEWS = [['부산·경남', 420, 385, 500, 340], ['대구·경북', 520, 110, 440, 340], ['광주·전남', 20, 490, 520, 360], ['대전', 230, 100, 360, 300], ['전체', 40, 60, 940, 820]];
+const VIEWS = [['부산·경남', 420, 385, 500, 340], ['대구·경북', 520, 110, 440, 340], ['광주·전남', 20, 490, 520, 360], ['대전', 230, 100, 360, 300], ['전체', 0, -260, 990, 1140]];
 const LINK = {해운대:'haeundae',진해:'jinhae',창원:'changwon',마산:'masan',양산:'yangsan',거제:'geoje',진주:'jinju',사천:'sacheon',삼천포:'samcheonpo',하동:'hadong',경주:'gyeongju',대구:'daegu',포항:'pohang',영천:'yeongcheon',구미:'gumi',안동:'andong',광양:'gwangyang',순천:'suncheon',여수:'yeosu',광주:'gwangju',목포:'mokpo'};
 const SHAPE = {삼천포:'사천'};
-const GROUPS = [['부산·경남', 0, ['해운대','진해','창원','마산','양산','밀양','거제','진주','사천','삼천포','하동','합천']], ['대구·경북·울산', 1, ['울산','경주','대구','포항','영천','구미','김천','안동','문경']], ['전라·대전', 2, ['광양','순천','여수','광주','목포','대전']]];
+const GROUPS = [['부산·경남', 0, ['해운대','진해','창원','마산','양산','밀양','거제','진주','사천','삼천포','하동','합천']], ['대구·경북·울산', 1, ['울산','경주','대구','포항','영천','구미','김천','안동','문경']], ['전라·대전', 2, ['광양','순천','여수','광주','목포','대전']], ['공항', 3, ['인천공항']]];
 const won = v => (v >= 1e4 ? Math.floor(v / 1e4) + '만' : '') + (v % 1e4 ? ' ' + (v % 1e4) / 1000 + '천' : '');
 const range = z => won(z.price) + (z.max > z.price ? '~' + won(z.max) : '') + '원';
 const total = n => { const z = FARES[n]; if (!z) return ''; const a = Math.min(...z.map(v => v.price)), b = Math.max(...z.map(v => v.max || v.price)); return won(a) + (b > a ? '~' + won(b) : '') + '원'; };
@@ -17,13 +17,13 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 root.innerHTML = `
 <div class="f3-tabs" role="group" aria-label="지도 권역">${VIEWS.map((v, i) => `<button type="button" data-v="${i}">${v[0]}</button>`).join('')}</div>
 <div class="f3-wrap">
- <div class="f3-stage"><svg role="img" aria-label="김해공항에서 지역별 편도 요금 지도"><g class="f3-land"></g><path class="f3-route"/><g class="f3-labels"></g><g class="f3-pop"></g><circle class="f3-car" r="0"/></svg>
+ <div class="f3-stage"><svg role="img" aria-label="김해공항에서 지역별 편도 요금 지도"><g class="f3-land"></g><path class="f3-route"/><g class="f3-labels"></g><g class="f3-pop"></g><image class="f3-shade" href="img/fare-plane.webp"/><image class="f3-plane" href="img/fare-plane.webp"/></svg>
   <p class="f3-hint">지도에서 우리 동네를 눌러 보세요</p></div>
  <div class="f3-card" aria-live="polite"></div>
 </div>
 <div class="f3-chips">${GROUPS.map(g => `<div><p>${g[0]}</p><div>${g[2].filter(n => FARES[n]).map(n => `<button type="button" data-n="${n}">${n}</button>`).join('')}</div></div>`).join('')}</div>`;
 
-const svg = root.querySelector('svg'), land = svg.querySelector('.f3-land'), labels = svg.querySelector('.f3-labels'), pop = svg.querySelector('.f3-pop'), route = svg.querySelector('.f3-route'), car = svg.querySelector('.f3-car'), card = root.querySelector('.f3-card'), hint = root.querySelector('.f3-hint');
+const svg = root.querySelector('svg'), land = svg.querySelector('.f3-land'), labels = svg.querySelector('.f3-labels'), pop = svg.querySelector('.f3-pop'), route = svg.querySelector('.f3-route'), plane = svg.querySelector('.f3-plane'), shade = svg.querySelector('.f3-shade'), card = root.querySelector('.f3-card'), hint = root.querySelector('.f3-hint');
 const NS = 'http://www.w3.org/2000/svg';
 const el = (tag, attr, parent) => { const e = document.createElementNS(NS, tag); for (const k in attr) e.setAttribute(k, attr[k]); parent && parent.append(e); return e; };
 
@@ -31,7 +31,8 @@ const el = (tag, attr, parent) => { const e = document.createElementNS(NS, tag);
 const shapes = {};
 const side = el('g', {class: 'f3-side', transform: `translate(0 9) scale(1 ${TILT})`}, land);
 const top = el('g', {transform: `scale(1 ${TILT})`}, land);
-for (const r of GEO) {
+const [ix, iy] = xy(37.46, 126.44);
+for (const r of GEO.concat({n: '인천공항', d: `M${ix - 20} ${iy}a20 20 0 1 0 40 0a20 20 0 1 0 -40 0Z`})) {
   el('path', {d: r.d, 'fill-rule': 'evenodd'}, side);
   const p = el('path', {d: r.d, 'fill-rule': 'evenodd', class: FARES[r.n] || (r.n === '사천' && FARES.삼천포) ? 'y' : 'n', 'data-n': r.n === '-' ? '' : r.n}, top);
   if (r.n !== '-') shapes[r.n] = p;
@@ -70,18 +71,32 @@ function paint() {
 }
 function fly(to) {
   cancelAnimationFrame(camAnim);
-  const from = view.slice(), start = performance.now(), dur = calm ? 1 : 700;
+  const from = view.slice(), start = performance.now(), dur = calm ? 1 : 450;
   const step = now => { const t = Math.min(1, (now - start) / dur), e = 1 - Math.pow(1 - t, 3); view = from.map((v, i) => v + (to[i] - v) * e); paint(); if (t < 1) camAnim = requestAnimationFrame(step); else if (sel) rise(); };
   camAnim = requestAnimationFrame(step);
 }
 const back = t => 1 + 2.4 * Math.pow(t - 1, 3) + 1.4 * Math.pow(t - 1, 2); // 살짝 튀었다 자리 잡기
 
-function rise() {
-  cancelAnimationFrame(anim); pop.textContent = '';
+// 비행기를 길 위 t(0~1) 지점에 놓는다. 가운데에서는 높이 떠서 커 보인다
+function place(t, len, u) {
+  const p = route.getPointAtLength(len * t), q = route.getPointAtLength(Math.min(len, len * t + 2)), o = route.getPointAtLength(Math.max(0, len * t - 2));
+  const deg = Math.atan2(q.y - o.y, q.x - o.x) * 180 / Math.PI + 90, high = Math.sin(Math.PI * t), size = (38 + 34 * high) * u;
+  for (const [img, dx, dy] of [[plane, 0, 0], [shade, 10 + 22 * high, 14 + 30 * high]]) {
+    const x = p.x + dx * u, y = p.y + dy * u;
+    img.setAttribute('width', size); img.setAttribute('height', size);
+    img.setAttribute('x', x - size / 2); img.setAttribute('y', y - size / 2);
+    img.setAttribute('transform', `rotate(${deg} ${x} ${y})`);
+    img.style.display = 'inline';
+  }
+}
+function land0() { plane.style.display = shade.style.display = 'none'; route.setAttribute('d', ''); }
+
+function rise(fly_ = true) {
+  cancelAnimationFrame(anim); pop.textContent = ''; land0();
   const n = sel, shape = shapes[SHAPE[n] || n], c = center(n), b = box(), u = b[2] / svg.clientWidth;
   const cx = c.x, cy = c.y * TILT;
   const size = Math.max(c.w, c.h);
-  const scale = Math.max(1.12, Math.min(3.2, Math.min(b[2] * .36, b[3] * .42) / size));
+  const scale = n === '인천공항' ? Math.max(1.25, b[2] * .13 / 40) : Math.max(1.12, Math.min(5, Math.min(b[2] * .36, b[3] * .42) / size));
   const depth = 30 * u, lift = 34 * u, LAYERS = 18;
   const d = shape.getAttribute('d');
   const shadow = el('path', {d, class: 'f3-shadow', 'fill-rule': 'evenodd'}, pop);
@@ -103,18 +118,21 @@ function rise() {
   const mx = (AIR[0] + cx) / 2, my = Math.min(AIR[1] * TILT, cy) - Math.hypot(cx - AIR[0], cy - AIR[1] * TILT) * .28;
   route.setAttribute('d', `M${AIR[0]} ${AIR[1] * TILT} Q${mx} ${my} ${cx} ${cy - lift - depth}`);
   const len = route.getTotalLength();
-  const start = performance.now(), dur = calm ? 1 : 850;
+  pop.style.display = 'none';
+  const FLY = calm || !fly_ ? 1 : 1300, UP = calm ? 1 : 750, start = performance.now();
   const step = now => {
-    const t = Math.min(1, (now - start) / dur), e = back(t), s = 1 + (scale - 1) * e;
+    const f = Math.min(1, (now - start) / FLY), go = f < .5 ? 4 * f * f * f : 1 - Math.pow(-2 * f + 2, 3) / 2;
+    route.style.strokeDasharray = `${len * go} ${len}`;
+    if (f < 1) { place(go, len, u); anim = requestAnimationFrame(step); return; }
+    const t = Math.max(0, Math.min(1, (now - start - FLY) / UP)), e = back(t), s = 1 + (scale - 1) * e;
     const tf = off => `translate(${cx} ${cy - off}) scale(${s} ${s * TILT}) translate(${-cx} ${-c.y})`;
     slabs.forEach((p, i) => p.setAttribute('transform', tf(lift * e + depth * e * i / (LAYERS - 1))));
     shadow.setAttribute('transform', `translate(${10 * u * e} ${14 * u * e}) ${tf(0)}`);
     flag.style.opacity = Math.max(0, t * 3 - 1.6);
-    const p = route.getPointAtLength(len * (1 - Math.pow(1 - t, 2)));
-    route.style.strokeDasharray = `${len * (1 - Math.pow(1 - t, 2))} ${len}`;
-    car.setAttribute('cx', p.x); car.setAttribute('cy', p.y); car.setAttribute('r', t < 1 ? 7 * u : 0);
+    pop.style.display = '';
+    plane.style.display = shade.style.display = 'none';
+    route.style.strokeDasharray = `${7 * u} ${6 * u}`;
     if (t < 1) anim = requestAnimationFrame(step);
-    else route.style.strokeDasharray = `${7 * u} ${6 * u}`;
   };
   anim = requestAnimationFrame(step);
 }
@@ -136,14 +154,13 @@ function pick(n, moveCam) {
   root.querySelectorAll('[data-n]').forEach(e => e.tagName === 'BUTTON' && e.setAttribute('aria-pressed', e.dataset.n === n));
   showCard(n);
   const c = center(n);
-  const b = box(), inside = c.x > view[0] + view[2] * .18 && c.x < view[0] + view[2] * .82 && c.y > view[1] + view[3] * .22 && c.y < view[1] + view[3] * .85;
-  cancelAnimationFrame(anim); pop.textContent = ''; route.setAttribute('d', ''); car.setAttribute('r', 0);
-  if (inside && !moveCam) { paint(); rise(); return; }
-  // 누른 지역을 크게 보여 주고, 공항 쪽을 살짝 남긴다
-  const shift = d => Math.max(-90, Math.min(90, d * .3));
-  const w = 420, h = 400, mx = c.x + shift(AIR[0] - c.x), my = c.y + shift(AIR[1] - c.y);
+  cancelAnimationFrame(anim); pop.textContent = ''; land0();
+  // 김해공항과 누른 곳이 함께 보이게 잡아서 비행기가 날아가는 길이 다 보인다
+  // 오른쪽에 공항 이름, 위에 요금 이름표가 들어갈 자리를 넉넉히 둔다
+  const lo = Math.min(c.x, AIR[0]), dx = Math.abs(c.x - AIR[0]), w = Math.max(400, dx / .52);
+  const hi = Math.min(c.y, AIR[1]), dy = Math.abs(c.y - AIR[1]), h = Math.max(400, dy / .42);
   setTab(-1);
-  fly([mx - w / 2, my - h * .55, w, h]);
+  fly([lo - (w - dx) * .38, hi - (h - dy) * .65, w, h]);
 }
 function setTab(i) { root.querySelectorAll('.f3-tabs button').forEach((b, j) => b.setAttribute('aria-pressed', i === j)); }
 
@@ -151,13 +168,13 @@ svg.addEventListener('click', e => { const n = e.target.dataset.n; if (n) pick(n
 root.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.v !== undefined) {
-    sel = null; cancelAnimationFrame(anim); pop.textContent = ''; route.setAttribute('d', ''); car.setAttribute('r', 0); hint.hidden = false;
+    sel = null; cancelAnimationFrame(anim); pop.textContent = ''; land0(); hint.hidden = false;
     showCard(null); setTab(+b.dataset.v); fly(VIEWS[b.dataset.v].slice(1));
   } else if (b.dataset.n) {
     pick(b.dataset.n);
     root.querySelector('.f3-stage').scrollIntoView({behavior: calm ? 'auto' : 'smooth', block: 'center'});
   }
 });
-new ResizeObserver(() => { paint(); if (sel) rise(); }).observe(svg);
+new ResizeObserver(() => { paint(); if (sel) rise(false); }).observe(svg);
 setTab(0); showCard(null); paint();
 })();

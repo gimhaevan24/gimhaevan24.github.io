@@ -19,7 +19,7 @@
 .f3-pulse{animation:f3pulse 1.8s ease-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes f3pulse{from{transform:scale(1);opacity:.8}to{transform:scale(3.6);opacity:0}}
 .f3-route{fill:none;stroke:#FFD46B;stroke-width:calc(var(--u,1)*3px);stroke-linecap:round;pointer-events:none}
-.f3-car{fill:#fff;stroke:#FFB400;stroke-width:calc(var(--u,1)*3px);pointer-events:none}
+.f3-plane,.f3-shade{display:none;pointer-events:none}.f3-shade{filter:brightness(0);opacity:.3}
 .f3-shadow{fill:#000;opacity:.45;filter:blur(6px)}
 .f3-wall{fill:#93691f;stroke:#93691f;stroke-width:calc(var(--u,1)*.6px);vector-effect:non-scaling-stroke}
 .f3-face{fill:#FFD66E;stroke:#fff6d6;stroke-width:calc(var(--u,1)*.9px);vector-effect:non-scaling-stroke}
